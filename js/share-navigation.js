@@ -17,10 +17,21 @@
     if (route.indexOf('#/') !== 0 && route !== '#home') url.hash = route;
     history.replaceState(null, '', url.href);
     document.documentElement.lang = lang;
-    document.title = page.title + ' — Dr. Levon Galstyan';
+    document.title = page.shareTitle;
     var canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.href = 'https://www.levongalstyan.com/' + page.path;
-    [['og:title',page.title],['og:description',page.description],['og:url',url.origin+url.pathname],['twitter:title',page.title],['twitter:description',page.description]].forEach(function (item) {
+    var image = new URL(page.image, root).href;
+    [
+      ['description',page.description],
+      ['og:site_name',page.siteName],['og:title',page.shareTitle],
+      ['og:description',page.shareDescription],['og:url',url.origin+url.pathname],
+      ['og:image',image],['og:image:type','image/png'],
+      ['og:image:width','256'],['og:image:height','256'],
+      ['og:image:alt',page.imageAlt],['og:locale',page.locale],
+      ['twitter:card','summary'],['twitter:title',page.shareTitle],
+      ['twitter:description',page.shareDescription],['twitter:image',image],
+      ['twitter:image:alt',page.imageAlt]
+    ].forEach(function (item) {
       var node = document.querySelector('meta[property="'+item[0]+'"],meta[name="'+item[0]+'"]');
       if (node) node.content = item[1];
     });
