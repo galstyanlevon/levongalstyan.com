@@ -171,16 +171,16 @@ a.mobile-service-heading { padding-right: 26px; }
 #patients { padding-top: 32px; }
 .clinics { padding-block: 48px; }
 .clinics .grid { margin-top: 0; }
-#faq-title { padding: 36px var(--pad-x); font-size: 32px; line-height: 40px; letter-spacing: .035em; }
+#faq-title, .patient-bar a { padding: 36px var(--pad-x); font-size: 32px; line-height: 40px; letter-spacing: .035em; }
 #faq-title::after { content: ""; display: block; height: 32px; margin: 36px calc(-1 * var(--pad-x)) -36px; background: var(--paper); box-shadow: inset 0 14px 14px -14px rgba(3,53,43,.20), inset 0 5px 5px -5px rgba(3,53,43,.08); }
-.patient-bar { padding: 32px var(--pad-x); margin-bottom: 32px; }
-.patient-links a { display: flex; align-items: center; }
+.patient-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 32px; }
+.patient-bar a { display: block; color: var(--cream); overflow-wrap: anywhere; text-wrap: balance; }
 .faq-topics { padding: 32px var(--pad-x) 46px; }
-.faq-list, .patient-links { margin: auto; width: 100%; max-width: 1340px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: clamp(28px, 3vw, 50px); }
+.faq-list { margin: auto; width: 100%; max-width: 1340px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: clamp(28px, 3vw, 50px); }
 /* Each pair shares the full row below for its expanding questions. */
 .faq-item { display: contents; color: var(--ink); }
 .faq-head { grid-row: var(--topic-row); grid-column: 1; }
-.faq-head, .patient-links a { min-height: 80px; width: 100%; padding: 12px 26px; background: var(--gray-card); border: 0; border-radius: 8px; cursor: pointer; color: var(--ink); text-align: left; font-size: 18px; font-weight: 500; line-height: 1.52; overflow-wrap: anywhere; text-wrap: balance; }
+.faq-head { min-height: 80px; width: 100%; padding: 12px 26px; background: var(--gray-card); border: 0; border-radius: 8px; cursor: pointer; color: var(--ink); text-align: left; font-size: 18px; font-weight: 500; line-height: 1.52; overflow-wrap: anywhere; text-wrap: balance; }
 .faq-item:nth-child(even) .faq-head { grid-column: 2; }
 .faq-item:nth-child(n+3) .faq-head { margin-top: 18px; }
 .faq-head[aria-expanded="true"] { background: var(--peach); }
@@ -190,7 +190,7 @@ a.mobile-service-heading { padding-right: 26px; }
 .faq-q { width: calc(100% + 24px); margin-inline: -12px; background: none; border: 0; padding: 16px 12px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; text-align: left; color: var(--ink); font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
 .faq-q[aria-expanded="true"] > span:first-child { font-weight: 700; color: var(--dark); }
 @media (max-width: 1210px) {
-  .faq-head, .patient-links a { padding: 14px 20px; font-size: 16px; }
+  .faq-head { padding: 14px 20px; font-size: 16px; }
   .faq-sub-list { padding-inline: 20px; }
 }
 @media (max-width: 767.98px) {
@@ -198,11 +198,11 @@ a.mobile-service-heading { padding-right: 26px; }
   .clinics { padding-block: 36px; }
   #faq-title { padding-block: 26px; font-size: 28px; line-height: 36px; }
   #faq-title::after { height: 24px; margin-block: 26px -26px; }
-  .patient-bar { padding: 24px clamp(18px, 6.15vw, 32px); margin-bottom: 24px; }
-  .patient-links { gap: 12px; }
+  .patient-bar { gap: 24px; padding-bottom: 24px; }
+  .patient-bar a { padding: 26px 12px; font-size: clamp(16px, 5.4vw, 28px); line-height: 36px; }
   .faq-topics { padding: 24px clamp(18px, 6.15vw, 32px) 36px; }
-  .faq-list, .patient-links { display: flex; flex-direction: column; }
-  .faq-head, .patient-links a { min-height: 66px; padding: 14px 16px; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+  .faq-list { display: flex; flex-direction: column; }
+  .faq-head { min-height: 66px; padding: 14px 16px; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
   .faq-item:not(:first-child) .faq-head { margin-top: 12px; }
   .faq-item > .faq-panel { width: 100%; }
   .faq-sub-list { margin-top: 8px; padding-inline: 16px; }
@@ -416,7 +416,7 @@ a.mobile-service-heading { padding-right: 26px; }
 .form-fallback .form-help { margin: 0; }
 
 /* On the landing page the card itself provides feedback for its inner action. */
-.is-landing :is(.card, button:not(.card *), .contacts-btn, .main-nav a, .navigation-row, .mobile-menu a, .patient-links a, .form-open-email) {
+.is-landing :is(.card, button:not(.card *), .contacts-btn, .main-nav a, .navigation-row, .mobile-menu a, .patient-bar a, .form-open-email) {
   --lift: 0px;
   --shadow-alpha: .05;
   --edge: transparent;
@@ -426,6 +426,10 @@ a.mobile-service-heading { padding-right: 26px; }
   box-shadow: 0 0 30px rgba(39,42,60,var(--shadow-alpha));
   transform: translateY(var(--lift));
   transition: box-shadow .25s, transform .25s, outline-color .25s;
+}
+.is-landing .patient-bar a {
+  border-radius: 0;
+  box-shadow: 0 14px 14px -14px rgba(3,53,43,.20), 0 5px 5px -5px rgba(3,53,43,.08), 0 0 30px rgba(39,42,60,var(--shadow-alpha));
 }
 .is-landing :is(.main-nav a, .services-toggle, .navigation-back) { padding-inline: 8px; margin-inline: -8px; }
 .is-landing :is(.lang-btn, .hamburger, .contacts-btn) { margin-block: 4px; }
@@ -440,12 +444,12 @@ a.mobile-service-heading { padding-right: 26px; }
   --edge: var(--orange);
 }
 @media (hover: hover) {
-  .is-landing :is(.card, button:not(.card *, :disabled), .contacts-btn, .main-nav a, .navigation-row, .mobile-menu a, .patient-links a, .form-open-email):hover {
+  .is-landing :is(.card, button:not(.card *, :disabled), .contacts-btn, .main-nav a, .navigation-row, .mobile-menu a, .patient-bar a, .form-open-email):hover {
     --lift: -3px;
     --shadow-alpha: .14;
     --edge: var(--orange);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .is-landing :is(.card, button, .contacts-btn, .main-nav a, .navigation-row, .mobile-menu a, .patient-links a, .form-open-email) { transform: none; transition: none; }
+  .is-landing :is(.card, button, .contacts-btn, .main-nav a, .navigation-row, .mobile-menu a, .patient-bar a, .form-open-email) { transform: none; transition: none; }
 }

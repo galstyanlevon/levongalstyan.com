@@ -516,11 +516,9 @@
       ]));
     });
     section.appendChild(grid);
-    patients.appendChild(el("div", { class: "patient-bar section-dark" }, [
-      el("div", { class: "patient-links" }, [
-        el("a", { href: "#/patients/videos" }, [T.videosPage.title]),
-        el("a", { href: "#/patients/notes" }, [state.lang === "hy" ? "Բուժառուների խոսքերը" : "Patient Notes"])
-      ])
+    patients.appendChild(el("div", { class: "patient-bar patient-links" }, [
+      el("a", { href: "#/patients/videos", class: "section-dark uppercase-title" }, [T.videosPage.title]),
+      el("a", { href: "#/patients/notes", class: "section-dark uppercase-title" }, [state.lang === "hy" ? "Բուժառուների խոսքերը" : "Patient Notes"])
     ]));
     return patients;
   }

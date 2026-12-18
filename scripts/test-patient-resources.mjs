@@ -268,6 +268,14 @@ try {
       }
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      const bars = await page.locator('#patients .patient-links a').evaluateAll(links => links.map(link => {
+        const {left, right, top, bottom} = link.getBoundingClientRect();
+        return {left, right, top, bottom, viewport: document.documentElement.clientWidth};
+      }));
+      assert.ok(bars[1].top > bars[0].bottom, 'Videos and Patient Notes must be stacked with a gap');
+      for (const bar of bars) {
+        assert.ok(Math.abs(bar.left) < 1 && Math.abs(bar.right - bar.viewport) < 1, 'The entire width of each bar must be clickable');
+      }
       await page.screenshot({path:`${artifacts}/faq-${lang}-${width}.png`});
       const faqCategory = page.locator('.faq-head').first();
       await faqCategory.click();
