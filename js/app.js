@@ -504,9 +504,10 @@
 
   function buildPatients() {
     var T = t();
-    var section = el("section", { id: "patients", class: "section" });
-    section.appendChild(el("h2", { class: "uppercase-title" }, [T.forPatientsTitle]));
-    section.appendChild(el("p", { class: "max-670" }, [T.forPatientsBody]));
+    var patients = el("section", { id: "patients", "aria-label": T.forPatientsTitle });
+    patients.appendChild(buildFaq());
+    var section = el("div", { class: "section clinics" });
+    patients.appendChild(section);
     var grid = el("div", { class: "grid grid-wide" });
     T.clinics.forEach(function (cl) {
       grid.appendChild(el("article", { class: "card card-cream" }, [
@@ -515,16 +516,19 @@
       ]));
     });
     section.appendChild(grid);
-    section.appendChild(el("div", { class: "pn-contribute" }, [el("a", { href: "#/patients/videos", class: "card-link" }, [T.videosPage.title])]));
-    section.appendChild(el("div", { class: "pn-contribute" }, [el("a", { href: "#/patients/notes", class: "card-link" }, [state.lang === "hy" ? "Բուժառուների խոսքերը" : "Patient Notes"])]));
-    return section;
+    patients.appendChild(el("div", { class: "patient-bar section-dark" }, [
+      el("div", { class: "patient-links" }, [
+        el("a", { href: "#/patients/videos" }, [T.videosPage.title]),
+        el("a", { href: "#/patients/notes" }, [state.lang === "hy" ? "Բուժառուների խոսքերը" : "Patient Notes"])
+      ])
+    ]));
+    return patients;
   }
 
   function buildFaq() {
     var T = t();
-    var section = el("section", { id: "faq", class: "section section-dark" });
-    section.appendChild(el("h2", { class: "uppercase-title" }, [T.faqTitle]));
-    section.appendChild(el("p", { class: "max-670" }, [T.faqBody]));
+    var section = el("section", { id: "faq", "aria-labelledby": "faq-title" });
+    section.appendChild(el("h2", { id: "faq-title", class: "section-dark uppercase-title" }, [T.faqTitle]));
     var list = el("div", { class: "faq-list" });
     var faqControls = [];
     var stopFaqPosition = null;
@@ -564,7 +568,6 @@
     function updateFaq() {
       faqControls.forEach(function (entry, i) {
         var categoryOpen = state.open === i;
-        entry.categoryChevron.style.transform = categoryOpen ? "rotate(180deg)" : "rotate(0deg)";
         setFaqPanel(entry.panel, entry.button, categoryOpen);
         entry.questions.forEach(function (question) {
           var questionOpen = categoryOpen && state.openQ === question.key;
@@ -576,13 +579,12 @@
     T.faq.forEach(function (f, i) {
       var isOpen = state.open === i;
       var item = el("div", { class: "faq-item" });
-      var categoryChevron = chevron(isOpen);
+      item.style.setProperty("--topic-row", String(2 * Math.floor(i / 2) + 1));
       var panelId = "faq-category-" + i;
       var categoryButton = el("button", { type: "button", class: "faq-head", "aria-expanded": String(isOpen), "aria-controls": panelId, onclick: function () {
         changeFaq(categoryButton, function () { state.open = state.open === i ? -1 : i; });
-      } }, [el("span", null, [f.title]), categoryChevron]);
+      } }, [el("span", null, [f.title])]);
       item.appendChild(categoryButton);
-      item.appendChild(el("div", { class: "faq-badge-row" }, [el("span", { class: "faq-badge" }, [f.count])]));
       var ul = el("ul", { class: "faq-sub-list" });
       var panel = el("div", { id: panelId, class: "faq-panel" + (isOpen ? " open" : ""), "aria-hidden": String(!isOpen), inert: isOpen ? null : "" }, [el("div", { class: "faq-panel-inner" }, [ul])]);
       var questions = [];
@@ -632,9 +634,9 @@
       });
       item.appendChild(panel);
       list.appendChild(item);
-      faqControls.push({ categoryChevron: categoryChevron, button: categoryButton, panel: panel, questions: questions });
+      faqControls.push({ button: categoryButton, panel: panel, questions: questions });
     });
-    section.appendChild(list);
+    section.appendChild(el("div", { class: "faq-topics section-dark" }, [list]));
     return section;
   }
 
@@ -848,7 +850,6 @@
     frag.appendChild(buildCredentials());
     frag.appendChild(el("div", { class: "banner-img", style: { backgroundImage: "url('images/banner-1.webp')", backgroundPosition: "55% top" } }));
     frag.appendChild(buildPatients());
-    frag.appendChild(buildFaq());
     frag.appendChild(buildContact());
     frag.appendChild(el("div", { class: "banner-img", style: { backgroundImage: "url('images/banner-2.webp')", backgroundPosition: "100% 40%" } }));
     frag.appendChild(buildInsights());
@@ -1397,7 +1398,7 @@
   /* ---------- Render ---------- */
   function renderKeepingPosition() {
     // Match the visible content block across translations with different heights.
-    var selector = "#app > section, #app > footer, .section-block, .faq-item, .card, .form-wrap, .contact-form label, .form-error, .form-submit";
+    var selector = "#app > section, #app > footer, .section-block, .patient-bar, .faq-head, .card, .form-wrap, .contact-form label, .form-error, .form-submit";
     var blocks = Array.from(document.querySelectorAll(selector));
     var anchor = null, top = -Infinity;
     blocks.forEach(function (block) {
@@ -1416,6 +1417,7 @@
   function render() {
     if (window.PatientNotes) window.PatientNotes.close();
     var app = document.getElementById("app");
+    app.classList.toggle("is-landing", state.route == null);
     app.innerHTML = "";
     app.appendChild(buildHeader());
     var navigation = buildNavigationDrawer();

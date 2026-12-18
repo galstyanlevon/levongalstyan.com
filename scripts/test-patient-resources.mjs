@@ -230,6 +230,10 @@ try {
       }
       await page.goto(base + lang + '/service/13/');
       const impacted = source.window.CONTENT[lang].services[13];
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.locator('.service-hero .hero-cta').count(), 0);
+      assert.equal(await page.locator('.sections-col + section .contact-form').count(), 1);
+      await page.screenshot({path:`${artifacts}/impacted-${lang}-${width}.png`});
       assert.equal(await page.locator('.service-title').textContent(), impacted.title);
       assert.equal(await page.locator('.service-body').textContent(), impacted.intro);
       assert.equal(await page.locator('.sections-col .section-block:not(.patient-resource-link)').count(), impacted.sections.length);
@@ -257,6 +261,14 @@ try {
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth), false);
       }
       await page.goto(base + lang + '/faq/');
+      assert.equal(await page.locator('#faq').count(), 1);
+      assert.equal(await page.locator('#patients .patient-links a').count(), 2);
+      for (const slug of ['videos', 'notes']) {
+        assert.ok(await page.locator('#patients .patient-links a[href="#/patients/' + slug + '"]').isVisible());
+      }
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await page.screenshot({path:`${artifacts}/faq-${lang}-${width}.png`});
       const faqCategory = page.locator('.faq-head').first();
       await faqCategory.click();
       await settleFaq(page);
