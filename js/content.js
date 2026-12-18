@@ -261,7 +261,19 @@ window.CONTENT = {
       { title: "Salivary Gland Diseases", body: "Minimally invasive diagnosis and surgical treatment of salivary gland disorders to relieve pain, swelling, and dysfunction." },
       { title: "Facial Injuries", body: "Comprehensive surgical reconstruction of complex facial fractures using advanced imaging to restore symmetry and stability." },
       { title: "Inflammation diseases", body: "Urgent surgical management and targeted treatment of severe maxillofacial infections to protect vital anatomical structures." },
-      { title: "Jaw Cysts and Tumors", body: "Precise surgical removal of jaw cysts and tumors using advanced CT diagnostics while carefully preserving healthy tissue." }
+      { title: "Jaw Cysts and Tumors", body: "Precise surgical removal of jaw cysts and tumors using advanced CT diagnostics while carefully preserving healthy tissue." },
+      {
+        title: "Impacted Tooth Removal",
+        body: "When does an impacted wisdom tooth or canine need to be removed, and when can it be kept?",
+        intro: "An impacted tooth cannot come through the gum fully or reach its usual position. This often happens to wisdom teeth and upper canines. The choice of treatment depends on the position of the tooth and its effect on neighbouring teeth.",
+        sections: [
+          { title: "When is removal recommended?", body: "Repeated episodes of pain and swelling around a partially erupted wisdom tooth are a common reason to consider removal. Even without pain, an X-ray may reveal a cyst or damage to the tooth next to it." },
+          { title: "Can the tooth be kept?", body: "If a wisdom tooth is healthy and poses little risk to nearby teeth, regular check-ups may be enough. An impacted canine may be brought into the dental arch. The surgeon exposes the tooth and the orthodontist gradually guides it into place with braces." },
+          { title: "What do the X-rays show?", body: "A panoramic X-ray helps the surgeon assess how close the roots of a lower wisdom tooth are to the nerve that supplies feeling to the lower lip and chin. For an upper wisdom tooth, the surgeon checks how close the roots are to the maxillary sinus. A 3D scan (CBCT) may help if more detail would change the treatment plan." },
+          { title: "How is the tooth removed?", body: "The surgeon usually numbs the area with a local anaesthetic, makes a small cut in the gum and, if needed, removes a little bone. The tooth can then be removed whole or in sections. If the roots of a lower wisdom tooth lie very close to the nerve, the surgeon may suggest removing only the crown and leaving the roots in place (coronectomy) to reduce the risk of nerve injury." },
+          { title: "What can I expect afterwards?", body: "Some swelling and difficulty opening your mouth are common in the first few days. Contact your surgeon promptly if pain or swelling gets worse after initially improving, or if you develop a fever." }
+        ]
+      }
     ],
     credentialsTitle: "Credentials",
     credOrg: "AOA",
@@ -661,7 +673,19 @@ dentalImplantsIntro: "Ատամնաբուժական իմպլանտները, ըս�
       { title: "Թքագեղձերի\nհիվանդություններ", body: "Թքագեղձերի հիվանդությունների ախտորոշում և բուժում նվազագույն միջամտությամբ՝ ցավի, այտուցների և խանգարումների վերացման համար:" },
       { title: "Դեմքվի\nվնասվածքներ", body: "Դեմքի կոտրվածքների և վնասվածքների համալիր վիրաբուժական վերակառուցում՝ սիմետրիայի և կառուցվածքի վերականգնման համար:" },
       { title: "Դեմքի բորբոքային\nխնդիրներ", body: "Դիմածնոտային շրջանի բորբոքային հիվանդությունների անհապաղ վիրաբուժական բուժում՝ վտանգավոր բարդություններից խուսափելու համար:" },
-      { title: "Ծնոտի կիստաներ\nև ուռուցքներ", body: "Ծնոտի կիստաների և ուռուցքների ճշգրիտ հեռացում համակարգչային տոմոգրաֆիայի (CT) օգնությամբ՝ առողջ հյուսվածքների պահպանմամբ:" }
+      { title: "Ծնոտի կիստաներ\nև ուռուցքներ", body: "Ծնոտի կիստաների և ուռուցքների ճշգրիտ հեռացում համակարգչային տոմոգրաֆիայի (CT) օգնությամբ՝ առողջ հյուսվածքների պահպանմամբ:" },
+      {
+        title: "Ռետենցված ատամի հեռացում",
+        body: "Ե՞րբ է անհրաժեշտ հեռացնել ռետենցված իմաստության ատամը կամ ժանիքը, և ե՞րբ է հնարավոր այն պահպանել։",
+        intro: "Ռետենցված է այն ատամը, որը չի կարողանում լիովին ծկթել կամ իր տեղը զբաղեցնել ատամնաշարում։ Առավել հաճախ դա պատահում է իմաստության ատամների և վերին ժանիքների դեպքում։ Բուժման եղանակը կախված է ատամի դիրքից և հարևան ատամների վրա դրա ազդեցությունից։",
+        sections: [
+          { title: "Ե՞րբ է խորհուրդ տրվում հեռացնել ատամը", body: "Եթե մասնակի ծկթած իմաստության ատամի շուրջ պարբերաբար ցավ և այտուց են առաջանում, բժիշկը կարող է խորհուրդ տալ հեռացնել այն։ Նույնիսկ ցավի բացակայության դեպքում ռենտգենյան նկարում կարող է հայտնաբերվել կիստա կամ հարևան ատամի վնասում։" },
+          { title: "Հնարավո՞ր է պահպանել ատամը", body: "Եթե իմաստության ատամն առողջ է, իսկ հարևան ատամները վնասելու վտանգը՝ փոքր, կարող են բավարար լինել պարբերական զննումները։ Ռետենցված ժանիքը որոշ դեպքերում հնարավոր է պահպանել։ Վիրաբույժը բացում է ժանիքի պսակը, իսկ օրթոդոնտը բրեկետների օգնությամբ ժանիքն աստիճանաբար բերում է ատամնաշարի համապատասխան դիրքին։" },
+          { title: "Ի՞նչ է ցույց տալիս ռենտգենյան նկարը", body: "Պանորամային ռենտգենյան նկարով վիրաբույժը գնահատում է, թե որքան մոտ են ստորին իմաստության ատամի արմատները ստորին շրթունքի և կզակի զգացողությունն ապահովող նյարդին։ Վերին իմաստության ատամի դեպքում կարևոր է արմատների դիրքը վերծնոտային ծոցի նկատմամբ։ Եթե լրացուցիչ տվյալները կարող են փոխել բուժման պլանը, բժիշկը կարող է նշանակել եռաչափ հետազոտություն (CBCT)։" },
+          { title: "Ինչպե՞ս է կատարվում հեռացումը", body: "Վիրաբույժը սովորաբար տեղային անզգայացմամբ փոքր կտրվածք է կատարում լնդի վրա և անհրաժեշտության դեպքում հեռացնում ոսկրի մի փոքր հատված։ Այնուհետև ատամը հեռացնում է ամբողջությամբ կամ մասերի բաժանելով։ Եթե ստորին իմաստության ատամի արմատները շատ մոտ են նյարդին, վիրաբույժը կարող է առաջարկել հեռացնել միայն պսակը՝ արմատները թողնելով տեղում (կորոնէկտոմիա)։ Այդպես նվազում է նյարդի վնասման վտանգը։" },
+          { title: "Ի՞նչ սպասել հեռացումից հետո", body: "Առաջին օրերին հաճախ այտուց է առաջանում, և բերանը բացելը կարող է դժվարանալ։ Եթե սկզբնական բարելավումից հետո ցավը կամ այտուցը կրկին ուժեղանում է, կամ ջերմությունը բարձրանում է, անհապաղ կապվեք վիրաբույժի հետ։" }
+        ]
+      }
     ],
     credentialsTitle: "Որակավորում",
     credOrg: "AOA",

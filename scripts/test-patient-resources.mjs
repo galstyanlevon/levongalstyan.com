@@ -228,6 +228,16 @@ try {
         assert.equal(await page.locator('.guide-section').count(), source.window.PATIENT_GUIDES[entry.key][lang].sections.length);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth), false);
       }
+      await page.goto(base + lang + '/service/13/');
+      const impacted = source.window.CONTENT[lang].services[13];
+      assert.equal(await page.locator('.service-title').textContent(), impacted.title);
+      assert.equal(await page.locator('.service-body').textContent(), impacted.intro);
+      assert.equal(await page.locator('.sections-col .section-block:not(.patient-resource-link)').count(), impacted.sections.length);
+      assert.equal(await page.locator('.contact-form').count(), 1);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await page.locator('.patient-resource-link a').click();
+      await page.waitForURL(base + lang + '/guide/impacted-tooth/');
+      assert.equal(await page.locator('.service-hero .back-link').getAttribute('href'), base + lang + '/service/13/');
       const oralReferenceCounts = {
         'tooth-extraction':1,
         'impacted-tooth':2,

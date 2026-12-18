@@ -859,8 +859,8 @@
   function buildServicePage(index) {
     var T = t();
     var s = T.services[index];
-    var body = index === 0 ? T.facialAestheticIntro : (index === 1 ? T.oralRegenerationIntro : (index === 2 ? T.dentalImplantsIntro : (index === 3 ? T.orthognathicIntro : (index === 4 ? T.breathingIntro : (index === 5 ? T.fessIntro : (index === 6 ? T.snoringIntro : (index === 7 ? T.tearductIntro : (index === 10 ? T.facialInjuriesIntro : (index === 11 ? T.inflammationIntro : (index === 12 ? T.jawCystsIntro : s.body))))))))));
-    var sections = index === 1 ? T.oralRegenerationSections : (index === 2 ? T.dentalImplantsSections : (index === 3 ? T.orthognathicSections : (index === 4 ? T.breathingSections : (index === 5 ? T.fessSections : (index === 6 ? T.snoringSections : (index === 7 ? T.tearductSections : (index === 10 ? T.facialInjuriesSections : (index === 11 ? T.inflammationSections : (index === 12 ? T.jawCystsSections : null)))))))));
+    var body = index === 0 ? T.facialAestheticIntro : (index === 1 ? T.oralRegenerationIntro : (index === 2 ? T.dentalImplantsIntro : (index === 3 ? T.orthognathicIntro : (index === 4 ? T.breathingIntro : (index === 5 ? T.fessIntro : (index === 6 ? T.snoringIntro : (index === 7 ? T.tearductIntro : (index === 10 ? T.facialInjuriesIntro : (index === 11 ? T.inflammationIntro : (index === 12 ? T.jawCystsIntro : s.intro || s.body))))))))));
+    var sections = index === 1 ? T.oralRegenerationSections : (index === 2 ? T.dentalImplantsSections : (index === 3 ? T.orthognathicSections : (index === 4 ? T.breathingSections : (index === 5 ? T.fessSections : (index === 6 ? T.snoringSections : (index === 7 ? T.tearductSections : (index === 10 ? T.facialInjuriesSections : (index === 11 ? T.inflammationSections : (index === 12 ? T.jawCystsSections : s.sections)))))))));
     var frag = document.createDocumentFragment();
     frag.appendChild(el("section", { class: "section section-dark service-hero" }, [
       el("a", { href: "#services", class: "back-link" }, [T.allServices]),
@@ -1382,7 +1382,7 @@
     var patM = /^#\/patients\/([a-z-]+)$/.exec(hash);
     var resourceM = /^#\/(guide|gallery)\/([a-z-]+)$/.exec(hash);
     var wasRoute = state.route != null;
-    var route = m ? Math.max(0, Math.min(parseInt(m[1], 10), 12)) : (isEdu ? "education" : (isExp ? "experience" : (isBio ? "bio" : (subM ? "sub:" + subM[1] : (insightM ? "insight:" + insightM[1] : (isActivity ? "activity" : (lecM ? "lecture:" + lecM[1] : (patM ? "patients:" + patM[1] : null))))))));
+    var route = m ? Math.max(0, Math.min(parseInt(m[1], 10), t().services.length - 1)) : (isEdu ? "education" : (isExp ? "experience" : (isBio ? "bio" : (subM ? "sub:" + subM[1] : (insightM ? "insight:" + insightM[1] : (isActivity ? "activity" : (lecM ? "lecture:" + lecM[1] : (patM ? "patients:" + patM[1] : null))))))));
     if (resourceM) route = resourceM[1] + ":" + resourceM[2];
     var anchor = (!resourceM && !m && !isEdu && !isExp && !isBio && !subM && !insightM && !isActivity && !lecM && !patM && hash.length > 1) ? hash.slice(1) : null;
     state.route = route; closeAllMenus();

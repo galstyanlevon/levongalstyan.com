@@ -911,8 +911,7 @@
     }
   },
   "impacted-tooth": {
-    "service": null,
-    "entry": "faq",
+    "service": 13,
     "status": "published",
     "reviewedDate": "2026-09-14",
     "hy": {
